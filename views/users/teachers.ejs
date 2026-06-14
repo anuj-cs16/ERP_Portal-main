@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERP Portal - Your Teachers</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary-blue: #1e90ff;
+      --primary-purple: #7c3aed;
+      --primary-teal: #14b8a6;
+      --primary-pink: #ec4899;
+      --primary-indigo: #4f46e5;
+      --accent-orange: #f97316;
+      --bg-light: #f0f4f8;
+      --card-bg: #ffffff;
+      --text-dark: #1f2937;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: var(--bg-light);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text-dark);
+    }
+
+    .icon-bubble {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--card-bg);
+      font-size: 1.25rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 250px;
+      height: 100%;
+      background: var(--card-bg);
+      border-right: 1px solid #e5e7eb;
+      padding: 1.5rem 1rem;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar.hidden {
+      transform: translateX(-100%);
+    }
+
+    .sidebar-toggle {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 1001;
+      background: var(--primary-blue);
+      color: var(--card-bg);
+      padding: 0.75rem;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+    }
+
+    .sidebar-close {
+      display: none;
+      background: var(--primary-blue);
+      color: var(--card-bg);
+      padding: 0.5rem;
+      border-radius: 50%;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 200px;
+        padding: 1rem 0.5rem;
+      }
+
+      .sidebar.active {
+        transform: translateX(0);
+      }
+
+      .sidebar-toggle,
+      .sidebar-close {
+        display: block;
+      }
+
+      .icon-bubble {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .sidebar {
+        width: 180px;
+      }
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      color: var(--text-dark);
+      text-decoration: none;
+      border-radius: 10px;
+      margin-bottom: 0.5rem;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    .sidebar-nav a:hover,
+    .sidebar-nav a.active {
+      background: var(--bg-light);
+      transform: translateX(5px);
+    }
+
+    .sidebar-nav a i {
+      margin-right: 0.75rem;
+      color: var(--primary-blue);
+    }
+
+    .morphing-container {
+      margin-left: 260px;
+      margin-top: 3rem;
+      padding: 2rem 1.5rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: margin-left 0.3s ease;
+    }
+
+    @media (max-width: 768px) {
+      .morphing-container {
+        margin-left: 0;
+        margin-top: 4rem;
+        padding: 1rem;
+      }
+    }
+
+    .organic-header,
+    .teachers-section {
+      margin-bottom: 2rem;
+    }
+
+    .blob-card {
+      background: var(--card-bg);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blob-card:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(135deg, rgba(30, 144, 255, 0.1), rgba(20, 184, 166, 0.1));
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .teachers-blob {
+      padding: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .teachers-blob {
+        padding: 1.5rem;
+      }
+    }
+
+    .text-flow {
+      color: var(--text-dark);
+    }
+
+    .fade-in-flow {
+      animation: fadeInFlow 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 0.8s ease-out forwards;
+      opacity: 0;
+      transform: translateX(-50px);
+    }
+
+    @keyframes fadeInFlow {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideInLeft {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .teacher-item {
+      background: var(--card-bg);
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .teacher-item:hover {
+      background: linear-gradient(135deg, rgba(30, 144, 255, 0.1), rgba(20, 184, 166, 0.1));
+      transform: translateX(5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 768px) {
+      .teacher-item {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .teacher-item:hover {
+        transform: none;
+      }
+    }
+
+    .teacher-details p {
+      margin-bottom: 0.5rem;
+    }
+
+    .teacher-details .teacher-name {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    .teacher-details .teacher-info {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 768px) {
+      .teacher-details .teacher-name {
+        font-size: 1rem;
+      }
+
+      .teacher-details .teacher-info {
+        font-size: 0.75rem;
+      }
+    }
+
+    .flowing-button {
+      background: linear-gradient(135deg, var(--primary-blue), var(--primary-teal));
+      border: none;
+      border-radius: 50px;
+      padding: 0.75rem 1.5rem;
+      color: var(--card-bg);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .flowing-button:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--primary-indigo), var(--primary-purple));
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (max-width: 768px) {
+      .flowing-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        min-width: 100px;
+      }
+    }
+
+    .success-flow {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: var(--card-bg);
+      padding: 1rem 1.5rem;
+      border-radius: 30px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      animation: fadeInFlow 0.5s ease-out;
+    }
+
+    .error-flow {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: var(--card-bg);
+      padding: 1rem 1.5rem;
+      border-radius: 30px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      animation: fadeInFlow 0.5s ease-out;
+    }
+
+    @media (max-width: 768px) {
+
+      .success-flow,
+      .error-flow {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="sidebar-toggle" aria-label="Toggle Sidebar">
+    <i class="fas fa-bars"></i>
+  </button>
+  <%- include('../partials/sidebar', { token: token || '' , currentPage: 'teachers' }) %>
+
+    <div class="morphing-container">
+      <header class="organic-header fade-in-flow">
+        <div class="px-6 py-4">
+          <div class="flex items-center flex-wrap gap-4">
+            <div class="icon-bubble mr-4">
+              <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div>
+              <h1 class="text-3xl font-bold text-flow">Your Teachers</h1>
+              <p class="text-flow opacity-90 text-lg">Meet your mentors</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flowing-grid">
+        <% if (typeof success !=='undefined' && success) { %>
+          <div class="success-flow fade in-flow" id="success-message">
+            <div class="flex items-center">
+              <i class="fas fa-check-circle text-xl mr-3"></i>
+              <span class="font-semibold text-base">
+                <%= success %>
+              </span>
+            </div>
+            <button class="flowing-button" onclick="dismissMessage('success-message')"
+              aria-label="Close success message">
+              <i class="fas fa-times"></i> Close
+            </button>
+          </div>
+          <% } %>
+            <% if (typeof error !=='undefined' && error) { %>
+              <div class="error-flow fade-in-flow" id="error-message">
+                <div class="flex items-center">
+                  <i class="fas fa-exclamation-circle text-xl mr-3"></i>
+                  <span class="font-semibold text-base">
+                    <%= error %>
+                  </span>
+                </div>
+                <button class="flowing-button" onclick="dismissMessage('error-message')"
+                  aria-label="Close error message">
+                  <i class="fas fa-times"></i> Close
+                </button>
+              </div>
+              <% } %>
+                <section class="teachers-section">
+                  <div class="blob-card teachers-blob slide-in-left">
+                    <div class="p-6">
+                      <h3 class="text-2xl font-bold text-flow mb-6">Assigned Teachers</h3>
+                      <div class="teachers-flow">
+                        <% if (!user || !user.teachers || user.teachers.length===0) { %>
+                          <p class="text-flow text-center opacity-70 text-base">No teachers assigned</p>
+                          <% } else { %>
+                            <% user.teachers.forEach((teacher, index)=> { %>
+                              <article class="teacher-item text-flow">
+                                <div class="flex items-center justify-between flex-wrap gap-4">
+                                  <div class="flex items-center flex-1 min-w-0">
+                                    <i class="fas fa-chalkboard-teacher text-primary-blue text-lg mr-3"></i>
+                                    <div class="teacher-details">
+                                      <% if (teacher && teacher.teacherId && teacher.teacherId.name) { %>
+                                        <p class="teacher-name">
+                                          <%= teacher.teacherId.name %> (<%= teacher.subject || 'N/A' %>)
+                                        </p>
+                                        <p class="teacher-info">
+                                          Assigned on: <%= teacher.assignedAt ? new
+                                            Date(teacher.assignedAt).toLocaleDateString('en-US', { year: 'numeric' ,
+                                            month: 'long' , day: 'numeric' }) : 'N/A' %>
+                                        </p>
+                                        <% } else { %>
+                                          <p class="teacher-name text-red-600">Teacher data unavailable</p>
+                                          <% } %>
+                                    </div>
+                                  </div>
+                                  <% if (teacher && teacher.teacherId && teacher.teacherId.email) { %>
+                                    <a href="mailto:<%= teacher.teacherId.email %>" class="flowing-button"
+                                      aria-label="Contact <%= teacher.teacherId.name %>">
+                                      <i class="fas fa-envelope mr-2"></i> Contact
+                                    </a>
+                                    <% } %>
+                                </div>
+                              </article>
+                              <% }) %>
+                                <% } %>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+      </main>
+    </div>
+
+    <script>
+      // Sidebar toggle
+      const sidebar = document.querySelector(".sidebar");
+      const toggle = document.querySelector(".sidebar-toggle");
+      const closeBtn = document.querySelector(".sidebar-close");
+
+      if (toggle) {
+        toggle.addEventListener("click", () => {
+          sidebar.classList.add("active");
+        });
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => {
+          sidebar.classList.remove("active");
+        });
+      }
+
+      // Auto-dismiss messages
+      function dismissMessage(id) {
+        const message = document.getElementById(id);
+        if (message) {
+          message.style.transition = "opacity 0.5s ease";
+          message.style.opacity = "0";
+          setTimeout(() => message.remove(), 500);
+        }
+      }
+
+      if (document.getElementById("success-message")) {
+        setTimeout(() => dismissMessage("success-message"), 5000);
+      }
+      if (document.getElementById("error-message")) {
+        setTimeout(() => dismissMessage("error-message"), 5000);
+      }
+
+      // Ensure all buttons are clickable
+      document.querySelectorAll('.flowing-button').forEach(button => {
+        button.addEventListener('click', (e) => {
+          const href = button.getAttribute('href');
+          if (href) {
+            window.location.href = href;
+          }
+        });
+      });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ERP Portal - Admin Dashboard</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-blue: #1e90ff;
+        --primary-purple: #7c3aed;
+        --primary-teal: #14b8a6;
+        --primary-pink: #ec4899;
+        --primary-indigo: #4f46e5;
+        --accent-orange: #f97316;
+        --bg-light: #f0f4f8;
+        --card-bg: #ffffff;
+        --text-dark: #1f2937;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: var(--bg-light);
+        min-height: 100vh;
+        overflow-x: hidden;
+        color: var(--text-dark);
+      }
+
+      .main-content {
+        margin-left: 260px;
+        margin-top: 3rem;
+        padding: 2rem 1.5rem;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        transition: margin-left 0.3s ease;
+      }
+
+      @media (max-width: 768px) {
+        .main-content {
+          margin-left: 0;
+          margin-top: 1.5rem;
+          padding: 1rem;
+        }
+      }
+
+      .welcome-header,
+      .section-card {
+        margin-bottom: 3rem;
+      }
+
+      .welcome-header {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        text-align: center;
+      }
+
+      .success-flow {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: var(--shadow);
+        animation: successPulse 2s ease infinite;
+      }
+
+      @keyframes successPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.02);
+        }
+      }
+
+      .error-flow {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: var(--shadow);
+      }
+
+      .fade-in-flow {
+        animation: fadeInFlow 1s ease-out forwards;
+        opacity: 0;
+      }
+
+      @keyframes fadeInFlow {
+        to {
+          opacity: 1;
+        }
+      }
+
+      .section-card {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        max-width: 1200px;
+        margin: 20px;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+      }
+
+      .section-title i {
+        margin-right: 0.75rem;
+        color: var(--primary-blue);
+      }
+
+      .table-container {
+        overflow-x: auto;
+        border-radius: 10px;
+        padding: 1rem;
+        background: var(--card-bg);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid #e5e7eb;
+        color: var(--text-dark);
+      }
+
+      th {
+        background: #f9fafb;
+        font-weight: 600;
+      }
+
+      .flowing-button {
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue),
+          var(--primary-teal)
+        );
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .flowing-button:hover {
+        background: linear-gradient(
+          135deg,
+          var(--primary-indigo),
+          var(--primary-purple)
+        );
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+
+      .activity-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .activity-item:last-child {
+        border-bottom: none;
+      }
+
+      .loading-spinner {
+        display: inline-block;
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 3px solid #e5e7eb;
+        border-radius: 50%;
+        border-top-color: var(--primary-blue);
+        animation: spin 1s ease-in-out infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('./partials/admin-sidebar', { token, currentPage: 'admin' }) %>
+
+    <div class="main-content">
+      <header class="welcome-header fade-in-flow">
+        <h1 class="text-3xl font-bold">Admin Dashboard</h1>
+        <p class="text-gray-600">Manage your college</p>
+      </header>
+
+      <% if (success) { %>
+      <div class="success-flow fade-in-flow" id="success-message">
+        <div class="flex items-center">
+          <i class="fas fa-check-circle text-2xl mr-4"></i>
+          <span class="font-semibold text-lg"><%= success %></span>
+        </div>
+        <button
+          class="flowing-button"
+          onclick="dismissMessage('success-message')"
+          aria-label="Close success message"
+        >
+          <i class="fas fa-times"></i> Close
+        </button>
+      </div>
+      <% } %> <% if (error) { %>
+      <div class="error-flow fade-in-flow" id="error-message">
+        <div class="flex items-center">
+          <i class="fas fa-exclamation-circle text-2xl mr-4"></i>
+          <span class="font-semibold text-lg"><%= error %></span>
+        </div>
+        <button
+          class="flowing-button"
+          onclick="dismissMessage('error-message')"
+          aria-label="Close error message"
+        >
+          <i class="fas fa-times"></i> Close
+        </button>
+      </div>
+      <% } %>
+
+      <section class="section-card fade-in-flow">
+        <h2 class="section-title">
+          <i class="fas fa-user-circle"></i> Admin Profile
+        </h2>
+        <div class="table-container">
+          <table>
+            <tbody>
+              <tr>
+                <td>Name</td>
+                <td><%= admin && admin.name ? admin.name : 'Unknown' %></td>
+              </tr>
+              <tr>
+                <td>Email</td>
+                <td><%= admin && admin.email ? admin.email : 'Unknown' %></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-card fade-in-flow">
+        <h2 class="section-title">
+          <i class="fas fa-users"></i> Users Created
+        </h2>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Roll Number</th>
+                <th>Course</th>
+                <th>Branch</th>
+                <th>Semester</th>
+                <th>Created At</th>
+              </tr>
+            </thead>
+            <tbody id="users-list">
+              <tr>
+                <td colspan="7" class="text-center">
+                  <span class="loading-spinner"></span> Loading recent users...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="mt-4 text-center">
+            <a
+              href="/admin/users?token=<%= token %>"
+              class="flowing-button inline-block"
+            >
+              <i class="fas fa-eye mr-2"></i> View All Users
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card fade-in-flow">
+        <h2 class="section-title">
+          <i class="fas fa-history"></i> Recent Activities
+        </h2>
+        <% if (!activities || activities.length === 0) { %>
+        <p class="text-gray-600 text-center">No recent activities</p>
+        <% } else { %> <% activities.forEach(activity => { %>
+        <div class="activity-item">
+          <div class="flex items-center">
+            <i class="fas fa-info-circle text-primary-blue text-xl mr-4"></i>
+            <div>
+              <p class="font-semibold"><%= activity.message %></p>
+              <p class="text-gray-600 text-sm">
+                <%= new Date(activity.createdAt).toLocaleString() %>
+              </p>
+            </div>
+          </div>
+        </div>
+        <% }) %> <% } %>
+      </section>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        function dismissMessage(id) {
+          const message = document.getElementById(id);
+          if (message) {
+            message.style.transition = "opacity 0.5s ease";
+            message.style.opacity = "0";
+            setTimeout(() => message.remove(), 500);
+          }
+        }
+
+        if (document.getElementById("error-message")) {
+          setTimeout(() => dismissMessage("error-message"), 5000);
+        }
+        if (document.getElementById("success-message")) {
+          setTimeout(() => dismissMessage("success-message"), 5000);
+        }
+
+        async function fetchRecentUsers() {
+          const usersList = document.getElementById("users-list");
+          try {
+            const response = await fetch(
+              `/api/users/recent?token=${encodeURIComponent("<%= token %>")}`
+            );
+            if (!response.ok) {
+              throw new Error(`HTTP error: ${response.statusText}`);
+            }
+            const users = await response.json();
+            usersList.innerHTML = "";
+            if (users.length === 0) {
+              usersList.innerHTML =
+                '<tr><td colspan="7" class="text-center">No recent users</td></tr>';
+            } else {
+              users.forEach((user) => {
+                const createdAt = new Date(user.createdAt).toLocaleString();
+                usersList.innerHTML += `
+                <tr>
+                  <td>${user.name || "Unknown"}</td>
+                  <td>${user.email || "Unknown"}</td>
+                  <td>${
+                    user.details && user.details.rollNo
+                      ? user.details.rollNo
+                      : "N/A"
+                  }</td>
+                  <td>${user.course || "N/A"}</td>
+                  <td>${user.branch || "N/A"}</td>
+                  <td>${user.semester || "N/A"}</td>
+                  <td>${createdAt}</td>
+                </tr>
+              `;
+              });
+            }
+          } catch (err) {
+            console.error("Error fetching recent users:", err);
+            usersList.innerHTML = `
+            <tr>
+              <td colspan="7" class="text-center">
+                <span class="text-red-400">Error loading recent users: ${err.message}</span>
+              </td>
+            </tr>
+          `;
+          }
+        }
+
+        fetchRecentUsers();
+      });
+    </script>
+  </body>
+</html>
