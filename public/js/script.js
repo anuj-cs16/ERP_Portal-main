@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const inputs = form.querySelectorAll("input[required], select[required]");
       let valid = true;
       inputs.forEach((input) => {
+        
         if (!input.value.trim()) {
           valid = false;
           input.style.borderColor = "#dc3545";
